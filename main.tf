@@ -1,4 +1,4 @@
-resource "aws_ecs_service" "service" {
+resource "aws_ecs_service" "this" {
   name                              = local.service_name
   cluster                           = var.cluster_name
   task_definition                   = var.task_definition_arn
@@ -42,4 +42,15 @@ resource "aws_ecs_service" "service" {
   }
 
   tags = var.tags
+}
+
+# Preserve state for consumers upgrading from 1.x.
+moved {
+  from = aws_ecs_service.service
+  to   = aws_ecs_service.this
+}
+
+moved {
+  from = random_string.random_name
+  to   = random_string.this
 }
